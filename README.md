@@ -1,70 +1,192 @@
-# Getting Started with Create React App
+# Unidad 2: Frameworks (React + CSS Framework)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Objetivo del proyecto
+Migrar un formulario a **React**, aplicar estilos con **Bootstrap** y añadir **validaciones dinámicas** para los campos: Nombre, Correo y Contraseña.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Descripción del proyecto
+Este proyecto consiste en un **formulario de registro** desarrollado con React, que incluye:
 
-### `npm start`
+- Inputs para Nombre, Correo y Contraseña.
+- Validaciones en tiempo real:  
+  - Correo con formato correcto.  
+  - Contraseña con al menos 8 caracteres.  
+- Feedback visual en los inputs (verde para válido, rojo para inválido).  
+- Botón "Enviar" deshabilitado hasta que todos los campos sean válidos.  
+- Estilos modernos con Bootstrap y CSS personalizado.  
+- Diseño **responsivo** que se adapta a dispositivos móviles.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Cómo se realizó el proyecto
 
-### `npm test`
+### Sesión 1 (1h) – Introducción a React
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Crear el proyecto usando **Create React App**:
 
-### `npm run build`
+```bash
+npx create-react-app formulario-react
+````
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. Abrir el proyecto en el editor (por ejemplo, **PyCharm o VSCode**).
+3. Estructurar los **componentes básicos**:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+* `App.js` → Contendrá el formulario principal.
+* `index.js` → Entrada principal de React.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+4. Crear el **formulario** con los siguientes inputs:
 
-### `npm run eject`
+   * Nombre
+   * Correo
+   * Contraseña
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Sesión 2 (1h) – Estilos con framework CSS
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. Instalar **Bootstrap**:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install bootstrap
+```
 
-## Learn More
+2. Importar Bootstrap en `index.js`:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```javascript
+import 'bootstrap/dist/css/bootstrap.min.css';
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+3. Aplicar clases de Bootstrap al formulario:
 
-### Code Splitting
+* `form-control` → Inputs
+* `btn` → Botón enviar
+* `container` → Contenedor principal
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+4. Añadir **CSS adicional** en `index.css` para:
 
-### Analyzing the Bundle Size
+   * Centrar el formulario vertical y horizontalmente.
+   * Aplicar sombras, bordes redondeados y degradados de fondo.
+   * Hacer que el formulario sea **responsivo** para móviles.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+### Sesión 3 (1h) – Validaciones dinámicas en React
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+1. Usar **useState** para controlar los valores de los inputs:
 
-### Advanced Configuration
+```javascript
+const [formData, setFormData] = useState({ nombre: '', correo: '', contraseña: '' });
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+2. Validaciones en tiempo real:
 
-### Deployment
+* Correo: formato correcto (`regex`).
+* Contraseña: mínimo 8 caracteres.
+* Nombre: no vacío.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+3. Mostrar mensajes de error dinámicos debajo de cada campo si el valor no es válido:
 
-### `npm run build` fails to minify
+```jsx
+{errors.nombre && <div className="invalid-feedback">{errors.nombre}</div>}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+4. Deshabilitar el botón "Enviar" hasta que todos los campos sean válidos:
+
+```jsx
+<button type="submit" className="btn btn-primary w-100" disabled={!isValid}>
+  Enviar
+</button>
+```
+
+5. Al enviar, se muestra un mensaje de éxito y se limpian los campos.
+
+---
+
+## Requisitos del sistema
+
+* Node.js >= 16
+* npm >= 8
+
+---
+
+## Instalación del proyecto
+
+1. Clonar el repositorio:
+
+```bash
+git clone https://github.com/tu-usuario/formulario-react.git
+```
+
+2. Entrar en la carpeta del proyecto:
+
+```bash
+cd formulario-react
+```
+
+3. Instalar dependencias:
+
+```bash
+npm install
+```
+
+---
+
+## Ejecución
+
+Iniciar la aplicación en **modo desarrollo**:
+
+```bash
+npm start
+```
+
+* La aplicación se abrirá automáticamente en `http://localhost:3000`.
+* Todos los cambios se reflejarán en tiempo real.
+
+---
+
+## Construcción para producción
+
+Generar versión optimizada:
+
+```bash
+npm run build
+```
+
+* Los archivos se guardarán en la carpeta `build/`.
+
+---
+
+## Estructura del proyecto
+
+```
+formulario-react/
+├── src/
+│   ├── App.js        # Formulario con validaciones
+│   ├── index.js      # Entrada principal de React
+│   └── index.css     # Estilos modernos y responsivos
+├── public/
+│   ├── index.html
+│   └── favicon.ico
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+---
+
+## Autores
+
+* Nombre: Felix Alexander Ramos Liriano
+* GitHub: https://github.com/framosl/Practica_experimental.git
+* Institución: Universidad Estatal de Milagro (UNEMI)
+
+---
+
+## Referencias
+
+* [React Documentation](https://react.dev/)
+* [Bootstrap Documentation](https://getbootstrap.com/)
+
+
